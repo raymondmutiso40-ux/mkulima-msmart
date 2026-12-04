@@ -50,3 +50,94 @@
 @media(max-width:900px){.db-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.db-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.db-actions a,.db-go{transition:none}.db-actions a:hover{transform:none}}
+/* Dashboard welcome banner */
+.db-welcome {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 28px;
+  align-items: center;
+  margin: 28px 0 24px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid var(--f-line);
+  border-radius: 22px;
+  background: linear-gradient(120deg, #edf3e9, #f8f8f1);
+}
+.db-welcome-copy { padding: 12px 10px; }
+.db-welcome-kicker {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--f-leaf);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.db-welcome h2 {
+  max-width: 550px;
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -.8px;
+}
+.db-welcome-copy > p {
+  max-width: 490px;
+  margin: 14px 0 22px;
+  color: var(--f-soft);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.db-welcome-links { display: flex; flex-wrap: wrap; gap: 11px; }
+.db-welcome-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 17px;
+  border: 1px solid var(--f-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--f-forest);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s, background .2s;
+}
+.db-welcome-links a:first-child {
+  border-color: var(--f-forest);
+  background: var(--f-forest);
+  color: #fff;
+}
+.db-welcome-links a:hover { transform: translateY(-2px); }
+.db-welcome-image {
+  position: relative;
+  min-height: 245px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #dce8d7;
+}
+.db-welcome-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.db-welcome-image > span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  padding: 11px 14px;
+  border: 1px solid #ffffff40;
+  border-radius: 10px;
+  background: #102e22cc;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+@media(max-width:760px) {
+  .db-welcome { grid-template-columns: 1fr; padding: 16px; }
+  .db-welcome-copy { padding: 8px 4px; }
+  .db-welcome-image { min-height: 210px; }
+}
