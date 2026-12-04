@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140">
+  <defs>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#65c832"/>
+      <stop offset="1" stop-color="#08783b"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 8)">
+    <path d="M66 105 C10 85 13 29 85 12 C101 61 92 88 66 105Z" fill="url(#leaf)"/>
+    <path d="M69 102 C78 67 91 42 119 25 C133 70 111 99 69 102Z" fill="#075b35"/>
+    <path d="M68 105 L83 48" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M25 111 Q70 91 120 111" stroke="#8acb45" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M25 121 Q70 104 120 121" stroke="#16834a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g transform="translate(54 0)" stroke="#073f2c" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M0 12 L26 12 M13 12 L13 25"/>
+      <path d="M-5 8 L5 8 M21 8 L31 8"/>
+      <circle cx="13" cy="12" r="4" fill="#65c832"/>
+      <path d="M-5 8 L-9 5 M31 8 L35 5"/>
+    </g>
+  </g>
+  <text x="155" y="65" font-family="Arial,sans-serif" font-size="43" font-weight="800" fill="#075b35">Mkulima</text>
+  <text x="155" y="108" font-family="Arial,sans-serif" font-size="43" font-weight="800" fill="#168b43">MSmart</text>
+  <text x="157" y="130" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#486b53">SMART FARMING. GREATER HARVESTS.</text>
+</svg>
