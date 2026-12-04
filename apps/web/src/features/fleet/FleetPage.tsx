@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useFleetStore } from '../../store/useFleetStore';
 import { DroneCards } from './DroneCards';
+import '../farms/farms.css';
 
 export function FleetPage() {
   const { drones, load } = useFleetStore();
@@ -11,14 +12,14 @@ export function FleetPage() {
   }, [load]);
 
   return (
-    <div className="mx-auto h-full max-w-4xl overflow-auto p-4">
-      <h1 className="text-xl font-bold text-emerald-900">Your fleet</h1>
-      <p className="mb-4 text-sm text-gray-600">
-        These specs are placeholders until the real drones are chosen. Flight time, speed and camera
-        numbers drive the battery and photo estimates in the mission planner.
+    <main className="fm-page fm-wide">
+      <h1>Your fleet</h1>
+      <p className="fm-lead">
+        Flight time, speed and camera numbers drive the battery and photo estimates in the mission planner.
       </p>
-      {error && <p className="mb-2 text-sm text-red-600">{error}</p>}
+      <p className="fm-warn fm-spaced">These specs are placeholders until the real drones are chosen.</p>
+      {error && <p className="fm-error" role="alert">{error}</p>}
       <DroneCards drones={drones} />
-    </div>
+    </main>
   );
 }

@@ -1,26 +1,65 @@
-import { NavLink, Navigate, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { TelemetryStatus } from '../features/live-flight/TelemetryStatus';
+import { useT } from '../i18n/useLang';
+import './cardnav.css';
+import './pages-theme.css';
+
+// Sign-in is required. For local UI work only, put VITE_BYPASS_LOGIN=true in apps/web/.env.local
+// (not committed). It is ignored in production builds.
+const BYPASS_LOGIN = import.meta.env.DEV && import.meta.env.VITE_BYPASS_LOGIN === 'true';
 
 export function AppShell() {
-  const { user, loading, logout } = useAuthStore();
-  if (loading) return <div className="mk-loading">Loading Mkulima MSmart…</div>;
-  if (!user) return <Navigate to="/login" replace />;
-  const navClass = ({ isActive }: { isActive: boolean }) => `mk-nav-link${isActive ? ' mk-nav-active' : ''}`;
+  const { user: signedIn, loading, logout } = useAuthStore();
+  const { t } = useT();
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
-  return <div className="mk-app-shell">
-    <aside className="mk-sidebar">
-      <NavLink to="/" className="mk-brand"><span className="mk-brand-mark">M</span><span><strong>Mkulima</strong><small>MSMART</small></span></NavLink>
-      <div className="mk-nav-caption">WORKSPACE</div>
-      <nav className="mk-nav">
-        <NavLink to="/" end className={navClass}><span>⌂</span>Dashboard</NavLink>
-        <NavLink to="/scan" className={navClass}><span>⌕</span>Crop assessment</NavLink>
-        <NavLink to="/farms" className={navClass}><span>▦</span>Farms & fields</NavLink>
-        <NavLink to="/fleet" className={navClass}><span>✣</span>Drone fleet</NavLink>
-        <NavLink to="/preflight" className={navClass}><span>↗</span>Flight readiness</NavLink>
+  if (!BYPASS_LOGIN) {
+    if (loading) return <div className="mk-loading">{t.loading}</div>;
+    if (!signedIn) return <Navigate to="/login" replace />;
+  }
+  const name = signedIn?.name ?? 'Demo farmer';
+
+  const cards = [
+    { label: t.navFarm, tone: 'forest', links: [['/dashboard', t.dashboard], ['/farms', t.farmsFields]] },
+    { label: t.navCrops, tone: 'sage', links: [['/scan', t.cropAssessment]] },
+    { label: t.navDrones, tone: 'soil', links: [['/fleet', t.droneFleet], ['/preflight', t.preflight]] },
+  ] as const;
+
+  return (
+    <div className="cn-root">
+      <nav className={`cn${open ? ' cn-open' : ''}`} aria-label="Main">
+        <div className="cn-box">
+          <div className="cn-bar">
+            <button type="button" className="cn-toggle" aria-expanded={open} aria-controls="cn-panel" onClick={() => setOpen(!open)}>
+              <span className="cn-burger" aria-hidden="true"><i /><i /></span>{open ? t.close : t.menu}
+            </button>
+            <NavLink to="/dashboard" className="cn-logo"><span aria-hidden="true">M</span>Mkulima MSmart</NavLink>
+            <span className="cn-user" title={name}>{name.slice(0, 1).toUpperCase()}</span>
+            <button type="button" className="cn-out" onClick={logout}>{t.signOut}</button>
+          </div>
+          <div className="cn-panel" id="cn-panel"><div>
+            <ul className="cn-cards">
+              {cards.map((c) => (
+                <li key={c.label} className={`cn-card cn-${c.tone}`}>
+                  <strong>{c.label}</strong>
+                  {c.links.map(([to, label]) => <NavLink key={to} to={to} tabIndex={open ? 0 : -1}>{label}</NavLink>)}
+                </li>
+              ))}
+            </ul>
+          </div></div>
+        </div>
       </nav>
-      <div className="mk-sidebar-bottom"><div className="mk-solar-card"><span>☀</span><strong>Solar drone monitoring</strong><small>Hardware integration planned</small></div><button onClick={logout} className="mk-logout">↪ Sign out</button></div>
-    </aside>
-    <div className="mk-main-column"><header className="mk-topbar"><div><span className="mk-topbar-title">Farm intelligence</span><span className="mk-topbar-subtitle">Smart farming · Sustainable technology · Better harvests</span></div><div className="mk-user-chip"><span className="mk-avatar">{user.name.slice(0,1).toUpperCase()}</span><span><strong>{user.name}</strong><small>Farmer account</small></span></div></header><TelemetryStatus/><div className="mk-main-content"><Outlet/></div></div>
-  </div>;
+      <div className="cn-status"><TelemetryStatus /></div>
+      <main className="cn-content"><Outlet /></main>
+    </div>
+  );
 }
