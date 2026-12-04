@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @droneverse/shared build && node scripts/dev.mjs",
-    "build": "pnpm -r build",
+    "build": "pnpm --filter @droneverse/shared build && pnpm --filter @droneverse/web build",
     "test": "pnpm -r test",
     "lint": "eslint .",
     "format": "prettier --write .",
