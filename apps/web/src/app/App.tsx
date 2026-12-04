@@ -12,16 +12,18 @@ import { MissionPlannerPage } from '../features/mission-planner/MissionPlannerPa
 import { PreflightPage } from '../features/preflight/PreflightPage';
 import { AppShell } from './AppShell';
 import { Farm3DPage } from '../three/Farm3DPage';
+import { LandingPage } from '../features/landing/LandingPage';
 
 export function App() {
-  useEffect(() => {
-    setUnauthorizedHandler(() => useAuthStore.getState().clear());
-    void useAuthStore.getState().init();
-  }, []);
+  // useEffect(() => {
+  //   setUnauthorizedHandler(() => useAuthStore.getState().clear());
+  //   void useAuthStore.getState().init();
+  // }, []);
   return <BrowserRouter><Routes>
     <Route path="/login" element={<LoginPage/>}/>
+    <Route path="/" element={<LandingPage/>}/>
     <Route element={<AppShell/>}>
-      <Route path="/" element={<DashboardPage/>}/>
+      <Route path="/dashboard" element={<DashboardPage/>}/>
       <Route path="/scan" element={<CropScanPage/>}/>
       <Route path="/farms" element={<FarmListPage/>}/>
       <Route path="/farms/:farmId" element={<FarmDetailPage/>}/>

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useFarmStore } from '../../store/useFarmStore';
+import './farms.css';
 
 export function FarmListPage() {
   const { farms, loadFarms, createFarm, deleteFarm } = useFarmStore();
@@ -28,42 +29,32 @@ export function FarmListPage() {
   }
 
   return (
-    <div className="mx-auto h-full max-w-2xl overflow-auto p-4">
-      <h1 className="mb-4 text-xl font-bold text-emerald-900">Your farms</h1>
-      <form onSubmit={add} className="mb-4 flex gap-2">
-        <input
-          className="flex-1 rounded-xl border border-gray-300 px-3 py-2"
-          placeholder="New farm name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
-        <button className="rounded-xl bg-emerald-600 px-4 py-2 font-medium text-white">
-          Add farm
-        </button>
+    <main className="fm-page">
+      <h1>Your farms</h1>
+      <p className="fm-lead">Add a farm, then open it to draw its fields on the map.</p>
+      <form onSubmit={add} className="fm-add">
+        <label htmlFor="farm-name" className="fm-label">New farm name</label>
+        <div className="fm-add-row">
+          <input id="farm-name" className="fm-input" value={name} onChange={(e) => setName(e.target.value)} required />
+          <button className="fm-btn fm-btn-solid">Add farm</button>
+        </div>
       </form>
-      {error && <p className="mb-2 text-sm text-red-600">{error}</p>}
-      <ul className="space-y-2">
+      {error && <p className="fm-error" role="alert">{error}</p>}
+      <ul className="fm-farms">
         {farms.map((f) => (
-          <li
-            key={f.id}
-            className="flex items-center justify-between rounded-2xl bg-white p-4 shadow-sm"
-          >
-            <Link to={`/farms/${f.id}`} className="flex-1">
-              <div className="font-medium">{f.name}</div>
-              <div className="text-sm text-gray-500">
-                {f.fieldCount} {f.fieldCount === 1 ? 'field' : 'fields'}
-              </div>
+          <li key={f.id} className="fm-farm">
+            <Link to={`/farms/${f.id}`} className="fm-farm-link">
+              <span>
+                <strong>{f.name}</strong>
+                <small>{f.fieldCount} {f.fieldCount === 1 ? 'field' : 'fields'}</small>
+              </span>
+              <svg className="fm-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
             </Link>
-            <button onClick={() => remove(f.id, f.name)} className="text-sm text-red-600">
-              Delete
-            </button>
+            <button type="button" onClick={() => remove(f.id, f.name)} className="fm-del" aria-label={`Delete ${f.name}`}>Delete</button>
           </li>
         ))}
-        {farms.length === 0 && (
-          <li className="text-gray-500">No farms yet. Add your first one above.</li>
-        )}
+        {farms.length === 0 && <li className="fm-empty">No farms yet. Add your first one above.</li>}
       </ul>
-    </div>
+    </main>
   );
 }
