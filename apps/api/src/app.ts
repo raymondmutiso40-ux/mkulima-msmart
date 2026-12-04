@@ -2,6 +2,7 @@ import Fastify, { type FastifyError, type FastifyInstance } from 'fastify';
 import { WebSocketServer } from 'ws';
 import { ZodError } from 'zod';
 import { authRoutes } from './routes/auth.js';
+import { adminRoutes } from './routes/admin.js';
 import { droneRoutes } from './routes/drones.js';
 import { farmRoutes } from './routes/farms.js';
 import { fieldRoutes } from './routes/fields.js';
@@ -65,6 +66,7 @@ export function buildApp(): FastifyInstance {
 
   app.get('/health', async () => ({ status: 'ok', service: 'mkulima-msmart-api' }));
   app.register(authRoutes);
+  app.register(adminRoutes);
   app.register(farmRoutes);
   app.register(fieldRoutes);
   app.register(droneRoutes);

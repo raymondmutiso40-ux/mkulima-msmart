@@ -12,6 +12,8 @@ import { MissionPlannerPage } from '../features/mission-planner/MissionPlannerPa
 import { PreflightPage } from '../features/preflight/PreflightPage';
 import { AppShell } from './AppShell';
 import { Farm3DPage } from '../three/Farm3DPage';
+import { SimulationPage } from '../features/simulation/SimulationPage';
+import { AdminDashboardPage } from '../features/admin/AdminDashboardPage';
 
 export function App() {
   useEffect(() => {
@@ -22,6 +24,7 @@ export function App() {
     <Route path="/login" element={<LoginPage/>}/>
     <Route element={<AppShell/>}>
       <Route path="/" element={<DashboardPage/>}/>
+      <Route path="/admin" element={<AdminDashboardPage/>}/>
       <Route path="/scan" element={<CropScanPage/>}/>
       <Route path="/farms" element={<FarmListPage/>}/>
       <Route path="/farms/:farmId" element={<FarmDetailPage/>}/>
@@ -29,6 +32,7 @@ export function App() {
       <Route path="/farms/:farmId/3d" element={<Farm3DPage/>}/>
       <Route path="/fleet" element={<FleetPage/>}/>
       <Route path="/preflight" element={<PreflightPage/>}/>
+      <Route path="/simulation" element={<SimulationPage/>}/>
     </Route>
   </Routes></BrowserRouter>;
 }

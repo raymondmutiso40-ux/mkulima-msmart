@@ -1,0 +1,44 @@
+.admin-page { display: flex; flex-direction: column; gap: 22px; }
+.admin-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admin-heading h1 { margin: 5px 0; font-size: 28px; color: #193629; }
+.admin-heading p, .admin-section-heading p { margin: 4px 0 0; color: #718078; font-size: 13px; }
+.admin-eyebrow { color: #548044; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
+.admin-live-label { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #dce8d7; border-radius: 30px; color: #426c39; font-size: 12px; background: #f5faf2; }
+.admin-live-label span { width: 8px; height: 8px; border-radius: 50%; background: #5b9a4c; }
+.admin-stat-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
+.admin-stat { display: flex; flex-direction: column; gap: 9px; padding: 18px; }
+.admin-stat > span { color: #718078; font-size: 12px; }
+.admin-stat strong { color: #193629; font-size: 27px; line-height: 1.1; }
+.admin-stat small { color: #89958e; font-size: 11px; }
+.admin-section-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 16px; }
+.admin-section { min-width: 0; padding: 20px; }
+.admin-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.admin-section-heading h2 { margin: 0; color: #193629; font-size: 16px; }
+.admin-section-heading > strong { color: #47723c; font-size: 12px; white-space: nowrap; }
+.admin-empty { padding: 22px 16px; border: 1px dashed #d6e1d5; border-radius: 10px; background: #fafcf9; }
+.admin-empty strong { color: #365b3c; font-size: 13px; }
+.admin-empty p { margin: 6px 0 0; color: #78857c; font-size: 12px; line-height: 1.6; }
+.admin-table-wrap { width: 100%; overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+.admin-table th { padding: 10px 12px; color: #78857c; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; background: #f7f9f6; }
+.admin-table td { padding: 13px 12px; color: #43564a; border-bottom: 1px solid #edf1ec; white-space: nowrap; }
+.admin-table td strong { color: #274332; }
+.admin-table td small { display: block; margin-top: 4px; color: #8a968e; font-size: 10px; }
+.admin-status, .admin-role { display: inline-block; padding: 5px 8px; border-radius: 20px; background: #edf2eb; color: #52634f; font-size: 10px; font-weight: 700; text-transform: capitalize; }
+.status-available, .status-completed { background: #e8f5e7; color: #34733b; }
+.status-charging, .status-queued, .status-planned { background: #fff4dc; color: #916b20; }
+.status-in_mission, .status-active { background: #e7f0ff; color: #315f9b; }
+.status-maintenance, .status-aborted, .status-failed { background: #fcebea; color: #a0443d; }
+.status-offline { background: #edf0ef; color: #69756e; }
+.admin-status-list { display: flex; flex-direction: column; gap: 13px; }
+.admin-status-list > div { display: flex; align-items: center; justify-content: space-between; }
+.admin-status-list > div > strong { color: #193629; font-size: 14px; }
+.admin-progress { display: inline-block; width: 85px; height: 7px; margin-right: 7px; overflow: hidden; vertical-align: middle; border-radius: 10px; background: #e9eee7; }
+.admin-progress span { display: block; height: 100%; border-radius: inherit; background: #78a85b; }
+.admin-footnote { margin: 0; color: #8a968e; font-size: 11px; line-height: 1.5; }
+.admin-error { padding: 24px; }
+.admin-error h2 { margin-top: 0; color: #a0443d; }
+.admin-error p { color: #718078; }
+.admin-button { padding: 9px 14px; border: 0; border-radius: 8px; color: white; background: #24563b; cursor: pointer; }
+@media (max-width: 1100px) { .admin-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .admin-heading { align-items: flex-start; flex-direction: column; } .admin-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .admin-section-grid { grid-template-columns: 1fr; } .admin-section { padding: 14px; } }

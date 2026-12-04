@@ -42,8 +42,16 @@ async function main() {
 
 main()
   .catch((err) => {
-    // Error text can contain the database host, so print only the error code.
-    console.error('migration failed:', (err as { code?: string }).code ?? 'unknown error');
+    const error = err as {
+      code?: string;
+      message?: string;
+      position?: string;
+    };
+
+    console.error('Migration error code:', error.code ?? 'unknown');
+    console.error('Migration error message:', error.message ?? 'No message');
+    console.error('SQL position:', error.position ?? 'Not available');
+
     process.exitCode = 1;
   })
   .finally(closePool);

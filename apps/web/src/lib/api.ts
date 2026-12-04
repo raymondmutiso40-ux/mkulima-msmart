@@ -58,6 +58,60 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
 
 export type FarmSummary = Farm & { fieldCount: number };
 
+
+export interface AdminOverview {
+  totals: {
+    totalUsers: number;
+    farmers: number;
+    staff: number;
+    totalFarms: number;
+    totalFields: number;
+    totalAreaHa: number;
+    totalPhysicalDrones: number;
+    droneModels: number;
+    totalMissions: number;
+  };
+  fleetByStatus: { status: string; count: number }[];
+  missionsByStatus: { status: string; count: number }[];
+}
+
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  createdAt: string;
+}
+
+export interface AdminDrone {
+  id: string;
+  name: string;
+  serialNumber: string;
+  modelId: string;
+  modelName: string;
+  status: string;
+  batteryPct: number;
+  assignedTo: string | null;
+  assignedUserName: string | null;
+  lastSeenAt: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminMission {
+  id: string;
+  ownerId: string;
+  farmerName: string;
+  droneModelId: string;
+  physicalDroneName: string | null;
+  status: string;
+  progressPct: number;
+  createdAt: string;
+  startedAt: string | null;
+  completedAt: string | null;
+}
 export const api = {
   register: (input: RegisterInput) => request<AuthResponse>('POST', '/auth/register', input),
   login: (input: LoginInput) => request<AuthResponse>('POST', '/auth/login', input),
@@ -80,4 +134,10 @@ export const api = {
   listDrones: () => request<{ drones: DroneSpec[] }>('GET', '/drones'),
   planMission: (input: PlanRequest) => request<PlanResult>('POST', '/missions/plan', input),
   getMission: (id: string) => request<{ mission: UploadedMission }>('GET', `/missions/${id}`),
+
+  // Admin operations
+  adminOverview: () => request<AdminOverview>('GET', '/admin/overview'),
+  adminUsers: () => request<{ users: AdminUser[] }>('GET', '/admin/users'),
+  adminDrones: () => request<{ drones: AdminDrone[] }>('GET', '/admin/drones'),
+  adminMissions: () => request<{ missions: AdminMission[] }>('GET', '/admin/missions'),
 };

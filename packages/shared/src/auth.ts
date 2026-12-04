@@ -15,7 +15,7 @@ export const loginInputSchema = z.object({
 });
 export type LoginInput = z.infer<typeof loginInputSchema>;
 
-export const roleSchema = z.enum(['owner', 'manager', 'operator', 'viewer']);
+export const roleSchema = z.enum(['owner', 'manager', 'operator', 'farmer', 'viewer']);
 export type Role = z.infer<typeof roleSchema>;
 
 export const userSchema = z.object({
