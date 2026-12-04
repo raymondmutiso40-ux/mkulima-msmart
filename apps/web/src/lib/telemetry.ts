@@ -1,3 +1,4 @@
+import { API_HEALTH_URL, API_WS_URL } from './config';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   clientMessageSchema,
@@ -37,6 +38,7 @@ export interface TelemetryLink {
 }
 
 function websocketUrl(): string {
+  if (API_WS_URL) return API_WS_URL;
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
   return `${protocol}//${window.location.host}/ws/telemetry`;
 }
@@ -120,7 +122,7 @@ export function useTelemetryLink() {
     let cancelled = false;
     const checkApi = async () => {
       try {
-        const response = await fetch('/api/health', { cache: 'no-store' });
+        const response = await fetch(API_HEALTH_URL, { cache: 'no-store' });
         if (!response.ok) throw new Error(`API health returned ${response.status}`);
         if (!cancelled) {
           setLink((current) => ({

@@ -1,8 +1,18 @@
 // Tunable values live here, not inline in components.
 
-export const API_BASE = '/api';
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
+export const API_BASE = API_URL || '/api';
 
 export const MAP_DEFAULT = { center: [36.82, -1.29] as [number, number], zoom: 5 };
+
+export const API_HEALTH_URL = API_URL
+  ? `${API_URL}/health`
+  : '/api/health';
+
+export const API_WS_URL = API_URL
+  ? API_URL.replace(/^http/, 'ws') + '/ws/telemetry'
+  : null;
 
 export const MAP_COLORS = {
   field: '#16a34a',

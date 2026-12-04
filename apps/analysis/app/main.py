@@ -4,6 +4,7 @@ import asyncio
 import json
 import os
 
+from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from google import genai
@@ -12,7 +13,16 @@ from google.genai import types, errors
 load_dotenv()
 
 app = FastAPI(title="Mkulima MSmart Crop Analysis", version="1.0.0")
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        origin.strip()
+        for origin in os.getenv("FRONTEND_URL", "").split(",")
+        if origin.strip()
+    ] or ["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 logger = logging.getLogger("mkulima-msmart")
 logging.basicConfig(level=logging.INFO)
 
