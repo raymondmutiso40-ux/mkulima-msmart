@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import type { LoginInput, RegisterInput, User } from '@droneverse/shared';
-import { api, tokenStorage } from '../lib/api';
+import { api, ApiError, tokenStorage } from '../lib/api';
+
+const CHECK_TIMEOUT_MS = 8000;
 
 interface AuthState {
   user: User | null;
@@ -20,10 +22,15 @@ export const useAuthStore = create<AuthState>((set) => ({
   init: async () => {
     if (!tokenStorage.get()) return set({ loading: false });
     try {
-      const { user } = await api.me();
+      // Give up after a few seconds so a slow API shows the login page instead of loading forever.
+      const timeout = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('Sign-in check timed out')), CHECK_TIMEOUT_MS),
+      );
+      const { user } = await Promise.race([api.me(), timeout]);
       set({ user, loading: false });
-    } catch {
-      tokenStorage.clear();
+    } catch (err) {
+      // Only discard the saved login when the server says it is invalid, not when it is just slow.
+      if (err instanceof ApiError && err.status === 401) tokenStorage.clear();
       set({ user: null, loading: false });
     }
   },

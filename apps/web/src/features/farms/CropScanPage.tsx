@@ -61,27 +61,27 @@ export function CropScanPage() {
 
   return (
     <main className="mk-page mk-scan-page">
-      <div className="mk-breadcrumb"><Link to="/">Dashboard</Link><span>/</span><span>Crop assessment</span></div>
-      <div className="mk-page-heading"><div><p className="mk-eyebrow">AI CROP INTELLIGENCE</p><h1>Scan and understand your crop.</h1><p className="mk-muted">Upload a clear photo to receive a preliminary crop-health and maturity assessment.</p></div></div>
+      <div className="mk-breadcrumb"><Link to="/dashboard">Dashboard</Link><span>/</span><span>Crop assessment</span></div>
+      <div className="mk-page-heading"><div><p className="mk-eyebrow">AI crop intelligence</p><h1>Scan and understand your crop.</h1><p className="mk-muted">Upload a clear photo to receive a preliminary crop-health and maturity assessment.</p></div></div>
       <div className="mk-scan-layout">
         <form className="mk-panel mk-upload-panel" onSubmit={submit}>
-          <div className="mk-panel-heading"><div><p className="mk-eyebrow">STEP 1</p><h2>Upload crop image</h2></div><span className="mk-step-badge">01</span></div>
+          <div className="mk-panel-heading"><div><p className="mk-eyebrow">Step 1</p><h2>Upload crop image</h2></div><span className="mk-step-badge">01</span></div>
           <label className="mk-field-label" htmlFor="crop-type">Crop type <span>Optional</span></label>
           <select id="crop-type" value={crop} onChange={(e) => setCrop(e.target.value)} className="mk-select"><option value="">Let AI identify the crop</option>{['Maize','Beans','Tomato','Potato','Wheat','Rice','Sorghum','Coffee','Tea','Banana','Avocado','Mango','Other'].map((item) => <option key={item}>{item}</option>)}</select>
           <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" className="mk-hidden-input" onChange={(e) => selectFile(e.target.files?.[0])}/>
           <button type="button" className={`mk-dropzone ${preview ? 'mk-dropzone-filled' : ''}`} onClick={() => inputRef.current?.click()}>
-            {preview ? <img src={preview} alt="Selected crop preview"/> : <><span className="mk-upload-icon">↑</span><strong>Choose a crop photo</strong><span>Click to browse your device</span><small>JPG, PNG or WebP · Maximum 10 MB</small></>}
+            {preview ? <img src={preview} alt="Selected crop preview"/> : <><span className="mk-upload-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></span><strong>Choose a crop photo</strong><span>Click to browse your device</span><small>JPG, PNG or WebP. Maximum 10 MB.</small></>}
           </button>
-          {file && <div className="mk-file-meta"><span>✓ {file.name}</span><button type="button" onClick={() => { setFile(null); setPreview(''); if (inputRef.current) inputRef.current.value = ''; }}>Remove</button></div>}
+          {file && <div className="mk-file-meta"><span>Selected: {file.name}</span><button type="button" onClick={() => { setFile(null); setPreview(''); if (inputRef.current) inputRef.current.value = ''; }}>Remove</button></div>}
           {error && <p className="mk-error" role="alert">{error}</p>}
-          <button className="mk-button mk-button-primary mk-full-button" type="submit" disabled={busy || !file}>{busy ? 'Assessing image…' : 'Run crop assessment →'}</button>
+          <button className="mk-button mk-button-primary mk-full-button" type="submit" disabled={busy || !file}>{busy ? 'Assessing image…' : 'Run crop assessment'}</button>
           <p className="mk-small-note">For best results, use a well-lit, in-focus image showing the affected plant part clearly.</p>
         </form>
 
         <section className="mk-panel mk-result-panel" aria-live="polite">
-          <div className="mk-panel-heading"><div><p className="mk-eyebrow">STEP 2</p><h2>Assessment results</h2></div><span className="mk-step-badge">02</span></div>
-          {!assessment ? <div className="mk-empty-state mk-result-empty"><span>🔎</span><strong>Your crop insights will appear here</strong><p>Upload a photo and run the assessment. Results include visible symptoms, severity, recovery outlook and harvest readiness.</p></div> : <div className="mk-results">
-            <div className="mk-result-top"><div><span className="mk-result-label">IDENTIFIED CROP</span><h3>{assessment.crop || crop || 'Unknown crop'}</h3></div><span className="mk-pill mk-pill-neutral">{assessment.confidence || 'Confidence unknown'} confidence</span></div>
+          <div className="mk-panel-heading"><div><p className="mk-eyebrow">Step 2</p><h2>Assessment results</h2></div><span className="mk-step-badge">02</span></div>
+          {!assessment ? <div className="mk-empty-state mk-result-empty"><strong>Your crop insights will appear here</strong><p>Upload a photo and run the assessment. Results include visible symptoms, severity, recovery outlook and harvest readiness.</p></div> : <div className="mk-results">
+            <div className="mk-result-top"><div><span className="mk-result-label">Identified crop</span><h3>{assessment.crop || crop || 'Unknown crop'}</h3></div><span className="mk-pill mk-pill-neutral">{assessment.confidence || 'Confidence unknown'} confidence</span></div>
             <div className="mk-result-cards"><div><span>Plant condition</span><strong>{(assessment.condition || 'unclear').replaceAll('_',' ')}</strong></div><div><span>Severity</span><strong>{assessment.severity || 'Undetermined'}</strong></div><div><span>Recovery outlook</span><strong>{(assessment.recovery_outlook || 'uncertain').replaceAll('_',' ')}</strong></div><div><span>Harvest readiness</span><strong>{(assessment.harvest_readiness || 'unknown').replaceAll('_',' ')}</strong></div></div>
             <section className="mk-result-section"><h4>Possible issue</h4><p>{assessment.suspected_issue || 'No specific issue could be identified from this image.'}</p></section>
             <section className="mk-result-section"><h4>Visible symptoms</h4>{assessment.visible_symptoms?.length ? <ul>{assessment.visible_symptoms.map((item, i) => <li key={i}>{item}</li>)}</ul> : <p>No clear symptoms listed.</p>}</section>

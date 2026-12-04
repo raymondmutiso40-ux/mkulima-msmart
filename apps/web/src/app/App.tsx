@@ -14,25 +14,33 @@ import { AppShell } from './AppShell';
 import { Farm3DPage } from '../three/Farm3DPage';
 import { SimulationPage } from '../features/simulation/SimulationPage';
 import { AdminDashboardPage } from '../features/admin/AdminDashboardPage';
+import { LandingPage } from '../features/landing/LandingPage';
 
 export function App() {
   useEffect(() => {
     setUnauthorizedHandler(() => useAuthStore.getState().clear());
     void useAuthStore.getState().init();
   }, []);
-  return <BrowserRouter><Routes>
-    <Route path="/login" element={<LoginPage/>}/>
-    <Route element={<AppShell/>}>
-      <Route path="/" element={<DashboardPage/>}/>
-      <Route path="/admin" element={<AdminDashboardPage/>}/>
-      <Route path="/scan" element={<CropScanPage/>}/>
-      <Route path="/farms" element={<FarmListPage/>}/>
-      <Route path="/farms/:farmId" element={<FarmDetailPage/>}/>
-      <Route path="/farms/:farmId/plan" element={<MissionPlannerPage/>}/>
-      <Route path="/farms/:farmId/3d" element={<Farm3DPage/>}/>
-      <Route path="/fleet" element={<FleetPage/>}/>
-      <Route path="/preflight" element={<PreflightPage/>}/>
-      <Route path="/simulation" element={<SimulationPage/>}/>
-    </Route>
-  </Routes></BrowserRouter>;
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/" element={<LandingPage />} />
+
+        <Route element={<AppShell />}>
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/scan" element={<CropScanPage />} />
+          <Route path="/farms" element={<FarmListPage />} />
+          <Route path="/farms/:farmId" element={<FarmDetailPage />} />
+          <Route path="/farms/:farmId/plan" element={<MissionPlannerPage />} />
+          <Route path="/farms/:farmId/3d" element={<Farm3DPage />} />
+          <Route path="/fleet" element={<FleetPage />} />
+          <Route path="/preflight" element={<PreflightPage />} />
+          <Route path="/simulation" element={<SimulationPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }

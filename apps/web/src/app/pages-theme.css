@@ -1,0 +1,38 @@
+/* Restyles the older mk-* pages (crop assessment, farms, fleet) to match the new shell.
+   Scoped under .cn-root so nothing outside the app shell is affected. */
+.cn-root .mk-page{max-width:1280px;padding:28px clamp(12px,3vw,32px) 56px}
+.cn-root .mk-breadcrumb{font-size:15px;color:var(--f-soft);margin-bottom:18px}
+.cn-root .mk-breadcrumb a{color:var(--f-leaf);font-weight:600}
+.cn-root .mk-eyebrow{display:block;font-size:15px;font-weight:600;letter-spacing:0;text-transform:lowercase;color:var(--f-leaf);margin:0 0 6px}
+.cn-root .mk-eyebrow::first-letter{text-transform:uppercase}
+.cn-root .mk-page-heading h1{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-.025em;line-height:1.1;color:var(--f-forest);margin:0 0 8px}
+.cn-root .mk-muted{font-size:17px;color:var(--f-soft)}
+.cn-root .mk-panel{border:1px solid var(--f-line);border-radius:16px;box-shadow:none;padding:22px}
+.cn-root .mk-panel-heading h2{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-size:21px;font-weight:700;color:var(--f-forest)}
+.cn-root .mk-step-badge{width:36px;height:36px;border-radius:50%;background:var(--f-forest);color:var(--f-maize);font-size:14px;font-weight:700}
+.cn-root .mk-field-label{font-size:16px;font-weight:600;color:var(--f-forest);margin:6px 0 8px}
+.cn-root .mk-field-label span{font-size:15px;font-weight:400;color:var(--f-soft)}
+.cn-root .mk-select{height:48px;font-size:16px;border:1px solid #c5d3be;border-radius:12px;color:var(--f-ink)}
+.cn-root .mk-dropzone{min-height:240px;border:2px dashed #b9cbb2;border-radius:16px;background:var(--f-paper);color:var(--f-soft)}
+.cn-root .mk-dropzone:hover{background:var(--f-sage);border-color:var(--f-leaf)}
+.cn-root .mk-upload-icon{width:52px;height:52px;border-radius:50%;background:var(--f-forest);color:var(--f-maize)}
+.cn-root .mk-dropzone strong{font-size:18px;color:var(--f-forest)}
+.cn-root .mk-dropzone span:not(.mk-upload-icon){font-size:16px}.cn-root .mk-dropzone small{font-size:14px;color:var(--f-soft)}
+.cn-root .mk-file-meta,.cn-root .mk-small-note,.cn-root .mk-model-note,.cn-root .mk-disclaimer,.cn-root .mk-error,.cn-root .mk-caution{font-size:15px}
+.cn-root .mk-small-note,.cn-root .mk-model-note,.cn-root .mk-disclaimer{color:var(--f-soft)}
+.cn-root .mk-button{min-height:48px;padding:0 22px;border-radius:12px;font-size:16px;font-weight:600}
+.cn-root .mk-button-primary{background:var(--f-forest);box-shadow:none}.cn-root .mk-button-primary:hover{background:#0c2a1f}
+.cn-root .mk-button-light{background:var(--f-sage);color:var(--f-forest)}
+.cn-root .mk-result-label{font-size:14px;letter-spacing:0;color:var(--f-soft)}
+.cn-root .mk-result-top h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-size:26px;color:var(--f-forest)}
+.cn-root .mk-result-cards>div{background:var(--f-paper);border-radius:12px;padding:14px}
+.cn-root .mk-result-cards span{font-size:15px;color:var(--f-soft)}.cn-root .mk-result-cards strong{font-size:17px;color:var(--f-forest)}
+.cn-root .mk-result-section h4{font-size:16px;color:var(--f-forest)}
+.cn-root .mk-result-section p,.cn-root .mk-result-section li{font-size:16px;color:var(--f-soft)}
+.cn-root .mk-caution{background:#fbefd9;border-color:#e6cf9f;border-radius:12px}
+.cn-root .mk-empty-state{border:1px dashed #b9cbb2;border-radius:14px;background:var(--f-paper)}
+.cn-root .mk-empty-state>span{display:none}
+.cn-root .mk-empty-state strong{font-size:17px;color:var(--f-forest)}.cn-root .mk-empty-state p{font-size:15px;color:var(--f-soft)}
+.cn-root .mk-pill{font-size:14px;padding:3px 12px}.cn-root .mk-text-link{font-size:16px;color:var(--f-leaf)}
+/* Crop assessment text is already sentence case, so keep "AI" and other capitals as typed. */
+.cn-root .mk-scan-page .mk-eyebrow,.cn-root .mk-scan-page .mk-eyebrow::first-letter{text-transform:none}
