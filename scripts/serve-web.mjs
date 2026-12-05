@@ -3,13 +3,39 @@
 // - Unknown non-asset paths fall back to index.html (client-side routing).
 // Listens on $PORT (default 3000), host 0.0.0.0.
 import { createServer } from 'node:http';
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(fileURLToPath(new URL('../apps/web/dist', import.meta.url)));
-const port = Number(process.env.PORT) || 3000;
+// Accept `serve`-style CLI args (PrimeCloud static sites run `node serve ...`):
+//   [dir] [-s|--single] [-l|--listen|-p|--port <port | tcp://host:port>]
+const args = process.argv.slice(2);
+let argDir;
+let argPort;
+for (let i = 0; i < args.length; i++) {
+  const a = args[i];
+  if (['-l', '--listen', '-p', '--port'].includes(a)) {
+    const m = String(args[++i] ?? '').match(/(\d+)\s*$/);
+    if (m) argPort = Number(m[1]);
+  } else if (!a.startsWith('-') && !argDir) {
+    argDir = a;
+  }
+}
+
+function pickRoot() {
+  const candidates = [
+    argDir && resolve(process.cwd(), argDir),
+    resolve(fileURLToPath(new URL('../apps/web/dist', import.meta.url))),
+    resolve(process.cwd(), 'apps/web/dist'),
+    resolve(process.cwd(), 'dist'),
+    process.cwd(),
+  ].filter(Boolean);
+  return candidates.find((d) => existsSync(join(d, 'index.html'))) ?? candidates[0];
+}
+
+const root = pickRoot();
+const port = argPort || Number(process.env.PORT) || 3000;
 const host = process.env.HOST || '0.0.0.0';
 
 const types = {
