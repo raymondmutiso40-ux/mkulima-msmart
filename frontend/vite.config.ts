@@ -9,7 +9,7 @@ export default defineConfig({
     alias: {
       // Generated copy of packages/shared/src (see scripts/sync-shared.mjs), so the
       // frontend builds on its own without the pnpm workspace.
-      '@droneverse/shared': fileURLToPath(new URL('./src/vendor/shared/index.ts', import.meta.url)),
+      '@droneverse/shared': fileURLToPath(new URL('./src/lib/shared/index.ts', import.meta.url)),
     },
   },
   server: {

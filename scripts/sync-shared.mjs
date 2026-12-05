@@ -1,4 +1,4 @@
-// Copies packages/shared/src (excluding tests) into frontend/src/vendor/shared so the
+// Copies packages/shared/src (excluding tests) into frontend/src/lib/shared so the
 // frontend can be built on its own (e.g. PrimeCloud with Build Root = frontend, npm).
 // packages/shared stays the single source of truth: edit it there, then run
 //   pnpm sync:shared
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'packages/shared/src');
-const dest = join(root, 'frontend/src/vendor/shared');
+const dest = join(root, 'frontend/src/lib/shared');
 const header =
   '// GENERATED from packages/shared/src by scripts/sync-shared.mjs — do not edit here.\n' +
   '// Edit packages/shared/src and run `pnpm sync:shared`.\n';
@@ -45,12 +45,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (process.argv.includes('--check')) {
     const stale = staleFiles();
     if (stale.length) {
-      console.error(`frontend/src/vendor/shared is out of date (${stale.join(', ')}). Run: pnpm sync:shared`);
+      console.error(`frontend/src/lib/shared is out of date (${stale.join(', ')}). Run: pnpm sync:shared`);
       process.exit(1);
     }
-    console.log('frontend/src/vendor/shared is in sync with packages/shared/src');
+    console.log('frontend/src/lib/shared is in sync with packages/shared/src');
   } else {
     write();
-    console.log('Synced packages/shared/src -> frontend/src/vendor/shared');
+    console.log('Synced packages/shared/src -> frontend/src/lib/shared');
   }
 }

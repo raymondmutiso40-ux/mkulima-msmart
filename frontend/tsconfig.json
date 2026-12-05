@@ -15,7 +15,7 @@
     "noEmit": true,
     "types": ["vite/client"],
     "paths": {
-      "@droneverse/shared": ["./src/vendor/shared/index.ts"]
+      "@droneverse/shared": ["./src/lib/shared/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]

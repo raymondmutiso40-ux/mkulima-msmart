@@ -10,7 +10,7 @@ export default tseslint.config(
       '**/.venv/**',
       '**/coverage/**',
       'backend/analysis/**',
-      'frontend/src/vendor/**',
+      'frontend/src/lib/shared/**',
     ],
   },
   js.configs.recommended,
