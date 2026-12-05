@@ -1,4 +1,5 @@
 import { API_HEALTH_URL, API_WS_URL } from './config';
+import { tokenStorage } from './api';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   clientMessageSchema,
@@ -143,7 +144,12 @@ export function useTelemetryLink() {
     };
     void checkApi();
     const apiTimer = setInterval(() => void checkApi(), 1_000);
-    const socket = new WebSocket(websocketUrl());
+    // The API only accepts signed-in browsers; the session token rides in the
+    // subprotocol because browsers can't set headers on a WebSocket.
+    const token = tokenStorage.get();
+    const socket = token
+      ? new WebSocket(websocketUrl(), ['bearer', token])
+      : new WebSocket(websocketUrl());
     socketRef.current = socket;
     socket.onopen = () =>
       setLink((current) => ({

@@ -11,6 +11,8 @@ interface AuthState {
   init: () => Promise<void>;
   login: (input: LoginInput) => Promise<void>;
   register: (input: RegisterInput) => Promise<void>;
+  /** Signs in as the shared demo account (only works when the API has DEMO_MODE=1). */
+  startDemo: () => Promise<void>;
   logout: () => Promise<void>;
   clear: () => void;
 }
@@ -43,6 +45,12 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   register: async (input) => {
     const { token, user } = await api.register(input);
+    tokenStorage.set(token);
+    set({ user });
+  },
+
+  startDemo: async () => {
+    const { token, user } = await api.demo();
     tokenStorage.set(token);
     set({ user });
   },

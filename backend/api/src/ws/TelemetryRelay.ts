@@ -5,8 +5,10 @@ import {
   serverMessageSchema,
   type BridgeInfo,
   type CommandResult,
+  type Role,
   type ServerMessage,
 } from '@droneverse/shared';
+import { canCommand } from './wsAuth.js';
 import type { WebSocket } from 'ws';
 
 type RelaySocket = Pick<WebSocket, 'send'> & Partial<Pick<WebSocket, 'close'>>;
@@ -17,7 +19,8 @@ const encode = (message: ServerMessage) =>
 export class TelemetryRelay {
   private bridge: RelaySocket | null = null;
   private bridgeInfo: BridgeInfo | null = null;
-  private readonly browsers = new Set<RelaySocket>();
+  /** Connected browsers and who is signed in behind each one. */
+  private readonly browsers = new Map<RelaySocket, { role: Role; demo: boolean }>();
   private readonly pending = new Map<string, RelaySocket>();
 
   attachBridge(socket: RelaySocket): void {
@@ -38,8 +41,8 @@ export class TelemetryRelay {
     });
   }
 
-  addBrowser(socket: RelaySocket): void {
-    this.browsers.add(socket);
+  addBrowser(socket: RelaySocket, role: Role, options: { demo?: boolean } = {}): void {
+    this.browsers.set(socket, { role, demo: options.demo ?? false });
     this.send(socket, this.bridgeStatus());
   }
 
@@ -65,11 +68,30 @@ export class TelemetryRelay {
     }
     if (parsed.data.type !== 'command') return;
 
+    const viewer = this.browsers.get(socket);
+    if (!viewer || !canCommand(viewer.role)) {
+      this.send(socket, {
+        type: 'ack',
+        requestId: parsed.data.requestId,
+        result: this.failure('Your account can watch telemetry but not send drone commands'),
+      });
+      return;
+    }
+
     if (!this.bridge || !this.bridgeInfo) {
       this.send(socket, {
         type: 'ack',
         requestId: parsed.data.requestId,
         result: this.failure('The drone bridge is offline'),
+      });
+      return;
+    }
+    // The anonymous demo account may only ever fly the simulator, never real hardware.
+    if (viewer.demo && !this.bridgeInfo.simulated) {
+      this.send(socket, {
+        type: 'ack',
+        requestId: parsed.data.requestId,
+        result: this.failure('Demo mode can only control the simulated drone. Sign in to fly real hardware.'),
       });
       return;
     }
@@ -144,7 +166,7 @@ export class TelemetryRelay {
 
   private broadcast(message: ServerMessage): void {
     const encoded = encode(message);
-    for (const browser of this.browsers) this.sendEncoded(browser, encoded);
+    for (const browser of this.browsers.keys()) this.sendEncoded(browser, encoded);
   }
 
   private send(socket: RelaySocket, message: ServerMessage): void {

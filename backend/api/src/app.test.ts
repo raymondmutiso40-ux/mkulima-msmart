@@ -6,7 +6,7 @@ describe('api', () => {
     const app = buildApp();
     const res = await app.inject({ method: 'GET', url: '/health' });
     expect(res.statusCode).toBe(200);
-    expect(res.json()).toEqual({ status: 'ok', service: 'droneverse-api' });
+    expect(res.json()).toEqual({ status: 'ok', service: 'mkulima-msmart-api' });
     await app.close();
   });
 });

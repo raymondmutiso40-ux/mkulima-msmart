@@ -26,5 +26,15 @@ export const userSchema = z.object({
 });
 export type User = z.infer<typeof userSchema>;
 
+/**
+ * Shared demo account used when the API runs with DEMO_MODE=1 (no sign-in needed).
+ * The .invalid TLD can never be a real address, and the account has no usable password.
+ */
+export const DEMO_USER_EMAIL = 'demo@mkulima-msmart.invalid';
+
+export function isDemoUser(user: Pick<User, 'email'> | null | undefined): boolean {
+  return user?.email === DEMO_USER_EMAIL;
+}
+
 export const authResponseSchema = z.object({ token: z.string(), user: userSchema });
 export type AuthResponse = z.infer<typeof authResponseSchema>;

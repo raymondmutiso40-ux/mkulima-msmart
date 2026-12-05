@@ -115,6 +115,8 @@ export interface AdminMission {
 export const api = {
   register: (input: RegisterInput) => request<AuthResponse>('POST', '/auth/register', input),
   login: (input: LoginInput) => request<AuthResponse>('POST', '/auth/login', input),
+  /** Signs in as the shared demo account; 404 when the API isn't in demo mode. */
+  demo: () => request<AuthResponse>('POST', '/auth/demo'),
   logout: () => request<void>('POST', '/auth/logout'),
   me: () => request<{ user: User }>('GET', '/auth/me'),
 

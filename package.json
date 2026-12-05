@@ -9,8 +9,10 @@
   },
   "scripts": {
     "dev": "node scripts/sync-shared.mjs && pnpm --filter @droneverse/shared build && node scripts/dev.mjs",
-    "build": "node scripts/sync-shared.mjs --check && pnpm --filter @droneverse/shared build && pnpm --filter @droneverse/web build",
-    "start": "node frontend/serve.mjs",
+    "build": "node scripts/sync-shared.mjs --check && pnpm --filter @droneverse/shared build && pnpm --filter @droneverse/web build && pnpm --filter @droneverse/api build",
+    "start": "node serve.js",
+    "build:api": "pnpm --filter @droneverse/shared build && pnpm --filter @droneverse/api build",
+    "start:api": "node backend/api/dist/server.js",
     "test": "pnpm -r test",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -18,7 +20,8 @@
     "typecheck": "pnpm -r typecheck",
     "sync:shared": "node scripts/sync-shared.mjs",
     "assets:optimize:sparrow": "node scripts/optimize-sparrow.mjs",
-    "db:migrate": "pnpm --filter @droneverse/api db:migrate"
+    "db:migrate": "pnpm --filter @droneverse/api db:migrate",
+    "start:web": "node frontend/serve.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",

@@ -12,6 +12,8 @@ import type { DroneDriver } from '../drivers/DroneDriver.js';
 
 export interface BridgeConnectionOptions {
   apiUrl: string;
+  /** Shared secret the API expects from the bridge (BRIDGE_TOKEN). */
+  token?: string;
   driver: Pick<
     DroneDriver,
     'connect' | 'disconnect' | 'info' | 'simulated' | 'onTelemetry'
@@ -22,7 +24,10 @@ export interface BridgeConnectionOptions {
 }
 
 export async function connectBridge(options: BridgeConnectionOptions): Promise<() => Promise<void>> {
-  const socket = new WebSocket(options.apiUrl);
+  const socket = new WebSocket(
+    options.apiUrl,
+    options.token ? { headers: { Authorization: `Bearer ${options.token}` } } : {},
+  );
   await new Promise<void>((resolve, reject) => {
     socket.once('open', resolve);
     socket.once('error', reject);

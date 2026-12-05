@@ -11,6 +11,19 @@ declare module 'fastify' {
   }
 }
 
+/** Looks up the user for a live (unexpired) session token. */
+export async function findSessionUser(token: string): Promise<User | undefined> {
+  const { rows } = await getPool().query<User>(
+    `select u.id, u.email, u.name, u.role
+       from sessions s
+       join users u on u.id = s.user_id
+      where s.token_hash = $1
+        and s.expires_at > now()`,
+    [hashToken(token)],
+  );
+  return rows[0];
+}
+
 /**
  * Requires a valid Authorization: Bearer <token> header.
  */
@@ -28,16 +41,7 @@ export async function requireAuth(
     return;
   }
 
-  const { rows } = await getPool().query<User>(
-    `select u.id, u.email, u.name, u.role
-       from sessions s
-       join users u on u.id = s.user_id
-      where s.token_hash = $1
-        and s.expires_at > now()`,
-    [hashToken(token)],
-  );
-
-  const user = rows[0];
+  const user = await findSessionUser(token);
 
   if (!user) {
     reply.code(401).send({ error: 'Session expired' });

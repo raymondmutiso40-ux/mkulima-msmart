@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { isDemoUser } from '@droneverse/shared';
 import { useAuthStore } from '../store/useAuthStore';
 import { TelemetryStatus } from '../features/live-flight/TelemetryStatus';
 import { useT } from '../i18n/useLang';
@@ -9,10 +10,28 @@ import './pages-theme.css';
 const BYPASS_LOGIN = import.meta.env.DEV && import.meta.env.VITE_BYPASS_LOGIN === 'true';
 
 export function AppShell() {
-  const { user: signedIn, loading, logout } = useAuthStore();
+  const { user: signedIn, loading, logout, startDemo } = useAuthStore();
   const { t } = useT();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  // Visitors who aren't signed in get the shared demo account when the API allows it.
+  const [demo, setDemo] = useState<'idle' | 'trying' | 'done' | 'unavailable'>('idle');
+
+  useEffect(() => {
+    if (BYPASS_LOGIN || loading || signedIn || demo !== 'idle') return;
+    setDemo('trying');
+    startDemo().then(
+      () => setDemo('done'),
+      () => setDemo('unavailable'),
+    );
+  }, [loading, signedIn, demo, startDemo]);
+
+  const signOut = async () => {
+    setDemo('unavailable');
+    await logout();
+    navigate('/login');
+  };
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -25,9 +44,12 @@ export function AppShell() {
   }, []);
 
   if (!BYPASS_LOGIN) {
-    if (loading) return <div className="mk-loading">{t.loading}</div>;
+    if (loading || (!signedIn && (demo === 'idle' || demo === 'trying'))) {
+      return <div className="mk-loading">{t.loading}</div>;
+    }
     if (!signedIn) return <Navigate to="/login" replace />;
   }
+  const demoMode = isDemoUser(signedIn);
 
   const name = signedIn?.name ?? 'Demo farmer';
   const isAdmin = signedIn?.role === 'owner' || signedIn?.role === 'manager';
@@ -78,8 +100,8 @@ export function AppShell() {
               {name.slice(0, 1).toUpperCase()}
             </span>
 
-            <button type="button" className="cn-out" onClick={logout}>
-              {t.signOut}
+            <button type="button" className="cn-out" onClick={() => void signOut()}>
+              {demoMode ? 'Sign in' : t.signOut}
             </button>
           </div>
 
@@ -110,6 +132,14 @@ export function AppShell() {
           </div>
         </div>
       </nav>
+
+      {demoMode && (
+        <div className="mk-demo-banner" role="status">
+          <strong>Demo mode</strong> — you are using a shared demo account. Farms and fields you
+          add are visible to other visitors, and drone flights are simulated only.{' '}
+          <NavLink to="/login">Sign in</NavLink> to use your own account.
+        </div>
+      )}
 
       <div className="cn-status">
         <TelemetryStatus />

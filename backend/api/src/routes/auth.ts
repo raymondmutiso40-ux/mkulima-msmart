@@ -1,6 +1,8 @@
 
+import { randomBytes } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import {
+  DEMO_USER_EMAIL,
   loginInputSchema,
   registerInputSchema,
   type AuthResponse,
@@ -14,16 +16,24 @@ import { requireAuth } from './authGuard.js';
 // Used when the email is unknown to reduce login timing differences.
 const DUMMY_HASH_PROMISE = hashPassword('not-a-real-password');
 
-async function startSession(userId: string): Promise<string> {
+async function startSession(userId: string, days: number = SESSION_DAYS): Promise<string> {
   const token = newSessionToken();
 
   await getPool().query(
     `insert into sessions (user_id, token_hash, expires_at)
      values ($1, $2, now() + make_interval(days => $3))`,
-    [userId, hashToken(token), SESSION_DAYS],
+    [userId, hashToken(token), days],
   );
 
   return token;
+}
+
+/** Demo sessions are short-lived; the browser simply gets a new one later. */
+const DEMO_SESSION_DAYS = 1;
+
+/** DEMO_MODE=1 lets visitors use the app as a shared demo account without signing in. */
+export function demoModeEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  return /^(1|true|yes)$/i.test(env.DEMO_MODE ?? '');
 }
 
 export async function authRoutes(app: FastifyInstance) {
@@ -59,6 +69,29 @@ export async function authRoutes(app: FastifyInstance) {
 
       throw err;
     }
+  });
+
+  // DEMO SIGN-IN (only when DEMO_MODE=1)
+  // Everyone shares one 'farmer' account that has no usable password. Drone commands
+  // from it are limited to the simulated drone (see TelemetryRelay).
+  app.post('/auth/demo', async (_req, reply) => {
+    if (!demoModeEnabled()) return reply.code(404).send({ error: 'Not found' });
+
+    const unusablePassword = await hashPassword(randomBytes(32).toString('base64url'));
+    const { rows } = await getPool().query<User>(
+      `insert into users (email, password_hash, name, role)
+       values ($1, $2, 'Demo farmer', 'farmer')
+       on conflict (email) do update set email = excluded.email
+       returning id, email, name, role`,
+      [DEMO_USER_EMAIL, unusablePassword],
+    );
+    const user = rows[0]!;
+
+    const body: AuthResponse = {
+      token: await startSession(user.id, DEMO_SESSION_DAYS),
+      user,
+    };
+    return body;
   });
 
   // LOGIN

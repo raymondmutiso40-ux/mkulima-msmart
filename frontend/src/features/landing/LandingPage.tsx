@@ -56,6 +56,7 @@ export function LandingPage() {
 
             <div className="lp-cta">
               <Link to="/login?mode=register" className="lp-btn lp-btn-solid">{t.start}</Link>
+              <Link to="/dashboard" className="lp-btn lp-btn-ghost">Try the demo</Link>
               <a href="#how" className="lp-btn lp-btn-ghost">{t.how}</a>
             </div>
 

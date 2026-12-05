@@ -33,7 +33,7 @@ describe('telemetry relay', () => {
     const bridge = socket();
     const browser = socket();
     relay.attachBridge(bridge);
-    relay.addBrowser(browser);
+    relay.addBrowser(browser, 'operator');
 
     relay.receiveBridge(
       bridge,
@@ -55,7 +55,7 @@ describe('telemetry relay', () => {
     const bridge = socket();
     const browser = socket();
     relay.attachBridge(bridge);
-    relay.addBrowser(browser);
+    relay.addBrowser(browser, 'operator');
 
     relay.receiveBridge(
       bridge,
@@ -73,5 +73,92 @@ describe('telemetry relay', () => {
       info: null,
       busy: false,
     });
+  });
+
+  it('never forwards drone commands from watch-only (viewer) accounts to the bridge', () => {
+    const relay = new TelemetryRelay();
+    const bridge = socket();
+    const viewer = socket();
+    const operator = socket();
+    relay.attachBridge(bridge);
+    relay.receiveBridge(
+      bridge,
+      JSON.stringify({
+        type: 'hello',
+        info: { droneName: 'Simulated drone', simulated: true, rotors: 4 },
+        mission: null,
+      }),
+    );
+    relay.addBrowser(viewer, 'viewer');
+    relay.addBrowser(operator, 'operator');
+    const arm = (requestId: string) =>
+      JSON.stringify({
+        type: 'command',
+        requestId,
+        missionId: '00000000-0000-4000-8000-000000000000',
+        command: { type: 'arm' },
+      });
+
+    relay.receiveBrowser(viewer, arm('viewer-1'));
+    expect(bridge.messages).toHaveLength(0);
+    expect(serverMessageSchema.parse(JSON.parse(viewer.messages.at(-1)!))).toMatchObject({
+      type: 'ack',
+      requestId: 'viewer-1',
+      result: { ok: false },
+    });
+
+    relay.receiveBrowser(operator, arm('operator-1'));
+    expect(bridge.messages).toHaveLength(1);
+    expect(JSON.parse(bridge.messages[0]!)).toMatchObject({
+      type: 'command',
+      requestId: 'operator-1',
+      command: { type: 'arm' },
+    });
+  });
+
+  it('lets demo accounts command only a simulated drone, never real hardware', () => {
+    const arm = (requestId: string) =>
+      JSON.stringify({
+        type: 'command',
+        requestId,
+        missionId: '00000000-0000-4000-8000-000000000000',
+        command: { type: 'arm' },
+      });
+    const hello = (simulated: boolean) =>
+      JSON.stringify({
+        type: 'hello',
+        info: { droneName: simulated ? 'Simulated drone' : 'Real drone', simulated, rotors: 4 },
+        mission: null,
+      });
+
+    // Real hardware: demo command refused, signed-in operator allowed.
+    const real = new TelemetryRelay();
+    const realBridge = socket();
+    const demo = socket();
+    const operator = socket();
+    real.attachBridge(realBridge);
+    real.receiveBridge(realBridge, hello(false));
+    real.addBrowser(demo, 'farmer', { demo: true });
+    real.addBrowser(operator, 'operator');
+    real.receiveBrowser(demo, arm('demo-real'));
+    expect(realBridge.messages).toHaveLength(0);
+    expect(serverMessageSchema.parse(JSON.parse(demo.messages.at(-1)!))).toMatchObject({
+      type: 'ack',
+      requestId: 'demo-real',
+      result: { ok: false },
+    });
+    real.receiveBrowser(operator, arm('operator-real'));
+    expect(realBridge.messages).toHaveLength(1);
+
+    // Simulator: demo command forwarded.
+    const sim = new TelemetryRelay();
+    const simBridge = socket();
+    const simDemo = socket();
+    sim.attachBridge(simBridge);
+    sim.receiveBridge(simBridge, hello(true));
+    sim.addBrowser(simDemo, 'farmer', { demo: true });
+    sim.receiveBrowser(simDemo, arm('demo-sim'));
+    expect(simBridge.messages).toHaveLength(1);
+    expect(JSON.parse(simBridge.messages[0]!)).toMatchObject({ requestId: 'demo-sim' });
   });
 });
