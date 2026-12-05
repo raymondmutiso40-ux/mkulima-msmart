@@ -55,8 +55,7 @@ export function LandingPage() {
             <p>{t.sub}</p>
 
             <div className="lp-cta">
-              <Link to="/login?mode=register" className="lp-btn lp-btn-solid">{t.start}</Link>
-              <Link to="/dashboard" className="lp-btn lp-btn-ghost">Try the demo</Link>
+              <Link to="/dashboard" className="lp-btn lp-btn-solid">{t.start}</Link>
               <a href="#how" className="lp-btn lp-btn-ghost">{t.how}</a>
             </div>
 
@@ -134,7 +133,7 @@ export function LandingPage() {
             <h2>{t.honestTitle}</h2>
             <p>{t.honest}</p>
           </div>
-          <Link to="/login?mode=register" className="lp-btn lp-btn-solid">{t.start}</Link>
+          <Link to="/dashboard" className="lp-btn lp-btn-solid">{t.start}</Link>
         </section>
       </main>
 

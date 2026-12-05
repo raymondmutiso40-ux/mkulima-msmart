@@ -2,7 +2,7 @@
 
 const en = {
   signIn: 'Sign in',
-  start: 'Explore your farm',
+  start: 'Try the demo',
   how: 'See how it works',
   title: 'Better farming starts with knowing your land.',
   sub: 'Manage your fields, monitor crop health and plan farm operations in one place. Use practical crop inspection tools and drone technology to make more informed farming decisions.',
@@ -35,7 +35,7 @@ const en = {
 
 const sw: typeof en = {
   signIn: 'Ingia',
-  start: 'Angalia shamba lako',
+  start: 'Jaribu demo',
   how: 'Tazama jinsi inavyofanya kazi',
   title: 'Kilimo bora huanza kwa kuijua ardhi yako.',
   sub: 'Simamia mashamba yako, fuatilia afya ya mazao na panga shughuli za kilimo sehemu moja. Tumia ukaguzi wa mazao na teknolojia ya ndege zisizo na rubani kufanya maamuzi bora.',

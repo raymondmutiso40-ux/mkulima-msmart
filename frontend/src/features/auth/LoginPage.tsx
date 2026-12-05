@@ -1,15 +1,9 @@
 ﻿import { useState, type FormEvent } from 'react';
-import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/useAuthStore';
 
 export function LoginPage() {
-  const { user, login, register } = useAuthStore();
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const [mode, setMode] = useState<'login' | 'register'>(
-    searchParams.get('mode') === 'register' ? 'register' : 'login'
-  );
-  const [name, setName] = useState('');
+  const { user, login } = useAuthStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -17,23 +11,13 @@ export function LoginPage() {
 
   if (user) return <Navigate to="/dashboard" replace />;
 
-  function changeMode(nextMode: 'login' | 'register') {
-    setMode(nextMode);
-    setError(null);
-    setSearchParams(nextMode === 'register' ? { mode: 'register' } : {}, { replace: true });
-  }
-
   async function submit(e: FormEvent) {
     e.preventDefault();
     setError(null);
     setBusy(true);
 
     try {
-      if (mode === 'login') {
-        await login({ email, password });
-      } else {
-        await register({ email, password, name });
-      }
+      await login({ email, password });
     } catch (err) {
       setError((err as Error).message || 'Something went wrong. Please try again.');
     } finally {
@@ -67,55 +51,14 @@ export function LoginPage() {
               Your farm, better understood
             </p>
             <h1 className="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
-              {mode === 'register' ? 'Create your account' : 'Welcome back'}
+              Welcome back
             </h1>
             <p className="mt-3 text-sm leading-6 text-stone-500">
-              {mode === 'register'
-                ? 'Get started with tools to manage your farm and monitor your crops.'
-                : 'Sign in to continue managing your farm and monitoring your crops.'}
+              Sign in to continue managing your farm and monitoring your crops.
             </p>
           </div>
 
-          <div className="mb-7 grid grid-cols-2 rounded-xl bg-stone-200/70 p-1">
-            <button
-              type="button"
-              onClick={() => changeMode('register')}
-              className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition ${
-                mode === 'register'
-                  ? 'bg-white text-emerald-900 shadow-sm'
-                  : 'text-stone-500 hover:text-stone-800'
-              }`}
-            >
-              Create account
-            </button>
-            <button
-              type="button"
-              onClick={() => changeMode('login')}
-              className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition ${
-                mode === 'login'
-                  ? 'bg-white text-emerald-900 shadow-sm'
-                  : 'text-stone-500 hover:text-stone-800'
-              }`}
-            >
-              Sign in
-            </button>
-          </div>
-
           <form onSubmit={submit} className="space-y-4">
-            {mode === 'register' && (
-              <label className="block space-y-2">
-                <span className="text-sm font-semibold text-stone-700">Full name</span>
-                <input
-                  className={fieldClass}
-                  placeholder="Enter your name"
-                  autoComplete="name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                />
-              </label>
-            )}
-
             <label className="block space-y-2">
               <span className="text-sm font-semibold text-stone-700">Email address</span>
               <input
@@ -134,9 +77,8 @@ export function LoginPage() {
               <input
                 className={fieldClass}
                 type="password"
-                placeholder={mode === 'register' ? 'At least 8 characters' : 'Enter your password'}
-                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                minLength={mode === 'register' ? 8 : undefined}
+                placeholder="Enter your password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -154,24 +96,20 @@ export function LoginPage() {
               disabled={busy}
               className="w-full rounded-xl bg-emerald-800 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/10 transition hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {busy
-                ? 'Please wait...'
-                : mode === 'register'
-                  ? 'Create my account'
-                  : 'Sign in to your farm'}
+              {busy ? 'Please wait...' : 'Sign in to your farm'}
             </button>
           </form>
 
-          <p className="mt-7 text-center text-sm text-stone-500">
-            {mode === 'register' ? 'Already have an account?' : 'New to Mkulima MSmart?'}{' '}
-            <button
-              type="button"
-              onClick={() => changeMode(mode === 'register' ? 'login' : 'register')}
-              className="font-bold text-emerald-800 hover:underline"
+          <div className="mt-7 rounded-xl border border-emerald-800/15 bg-emerald-50 px-4 py-4 text-center">
+            <p className="text-sm text-stone-600">New to Mkulima MSmart? No account needed.</p>
+            <Link
+              to="/dashboard"
+              className="mt-3 inline-block rounded-xl border border-emerald-800 px-5 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-800 hover:text-white"
             >
-              {mode === 'register' ? 'Sign in' : 'Create an account'}
-            </button>
-          </p>
+              Try the demo
+            </Link>
+            <p className="mt-2 text-xs text-stone-400">Shared demo account with sample data and simulated drone flights.</p>
+          </div>
 
           <Link
             to="/"
