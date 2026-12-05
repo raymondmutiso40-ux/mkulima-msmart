@@ -79,7 +79,7 @@ Start with A. Ask the human for B only if A cannot reach the look after two hone
 - Path A (procedural), or path B (a ready-made or modeled .glb)? If B, see "Using a .glb model" below.
 
 ## Using a .glb model (path B details)
-- Format: **.glb** (binary glTF), saved in `apps/web/public/models/`. Load with `useGLTF` from `@react-three/drei`, and `useGLTF.preload` the file.
+- Format: **.glb** (binary glTF), saved in `frontend/public/models/`. Load with `useGLTF` from `@react-three/drei`, and `useGLTF.preload` the file.
 - **Rotors must be separate named meshes** (for example `rotor_1`, `rotor_2`) so they can spin and blur. A model with rotors fused into the body can't do the spin-up motion.
 - **Rotor count differs per drone** (4, 6, 8). Plan one model per drone, or one base body with arms and rotors added in code.
 - **Colors come from code.** Find materials by name and override color and accent per drone (Sparrow white, Condor yellow with blue accent, Kestrel dark with orange accent), so a downloaded model can be restyled to match the video.

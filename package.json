@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "pnpm --filter @droneverse/shared build && node scripts/dev.mjs",
     "build": "pnpm --filter @droneverse/shared build && pnpm --filter @droneverse/web build",
-    "start": "node scripts/serve-web.mjs",
+    "start": "node frontend/serve.mjs",
     "test": "pnpm -r test",
     "lint": "eslint .",
     "format": "prettier --write .",

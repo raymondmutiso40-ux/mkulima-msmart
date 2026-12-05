@@ -3,7 +3,7 @@
 The entries below preserve the historical DroneVerse engineering record. The current Mkulima MSmart MVP setup and scope are documented in `MKULIMA_MSMART_MVP_SETUP.md`. This file records project status and next steps; do not treat historical test reports as verification of the current Mkulima changes.
 
 ## Environment
-- Windows, VS Code, PowerShell, pnpm monorepo (`apps/web`, `apps/api`, `apps/bridge`, `apps/analysis`, `packages/shared`).
+- Windows, VS Code, PowerShell, pnpm monorepo (`frontend`, `backend/api`, `backend/bridge`, `backend/analysis`, `packages/shared`; Docker files in `docker/`).
 - Database: hosted Supabase PostgreSQL with PostGIS 3.3 enabled. Connection string is in `.env` as `DATABASE_URL`. **Never print, log, commit or paste `.env` contents.**
 - Docker is NOT installed. Do not try to run Docker.
 - The team has a GitHub organization repo. Work on branches, commit small.
@@ -19,7 +19,7 @@ The entries below preserve the historical DroneVerse engineering record. The cur
 
 ## Phase 3: what is verified done
 The previous assistant ran out of credits partway through. Last known state:
-- `DroneDriver` interface and `SimDriver` exist in `apps/bridge`.
+- `DroneDriver` interface and `SimDriver` exist in `backend/bridge`.
 - A flight controller exists (`src/flight/FlightController.ts`) with a test file of about 650 lines. 55 tests were reported passing on the first run.
 - Covered by those tests: pre-flight gate, launch confirmation, launch sequence, return-to-home, Abort, battery watchdog, command log.
 - About 24 files were changed in the working tree and may be **uncommitted**.
@@ -100,3 +100,4 @@ Format: date, who (human or assistant), what changed, tests run, what is next.
 
 - 2026-12-03, assistant adapted the supplied DroneVerse codebase into the first Mkulima MSmart software milestone: added a farmer dashboard, crop-image assessment screen, local assessment history, qualitative recovery and harvest-readiness fields in the Gemini prompt, an analysis-service dev proxy and launcher startup, Mkulima branding, and setup documentation. Python source parsed successfully; TypeScript/TSX syntax transpilation passed. Full dependency-backed typecheck/build/tests were not run because the working environment did not contain workspace dependencies (`vite/client` and Python `google.genai` were unavailable). Next: install dependencies locally, run the documented setup and verify sign-in, crop scanning and Gemini analysis end to end; then implement persistent crop records and English/Swahili UI.
 - 2026-12-04, assistant restored the missing `MAP_DEFAULT` web config export required by the existing map layer after reproducing the PrimeCloud build error. WebSocket URL resolution now reads browser globals only when connecting, allowing telemetry imports in non-browser test environments. `pnpm run build` passed; the web suite passed (12 files, 34 tests); targeted lint passed. The full workspace test run reports one stale API health assertion (`droneverse-api` expected, `mkulima-msmart-api` returned); the analysis test passes when run alone. Root lint is blocked by pre-existing irregular whitespace in `apps/web/src/features/simulation/SimulationPage.tsx:283`. The production build reports the existing large-chunk advisory. Changes are being pushed to `origin/main`; next: verify the PrimeCloud deployment.
+- 2026-12-05, assistant reorganized the repo: `apps/web` -> `frontend`, `apps/api|analysis|bridge` -> `backend/api|analysis|bridge`, `Dockerfile` -> `docker/frontend.Dockerfile`, `docker-compose.yml` -> `docker/docker-compose.yml`, `scripts/serve-web.mjs` -> `frontend/serve.mjs`. `packages/shared` and package names (`@droneverse/*`) are unchanged. Root `serve.js` remains for PrimeCloud (`node serve.js`). Build, typecheck, shared/bridge/analysis/web tests pass; the stale API `/health` service-name assertion and the `SimulationPage.tsx:283` irregular-whitespace lint error are pre-existing.

@@ -1,4 +1,4 @@
-// Production static server for the built web app (apps/web/dist).
+// Production static server for the built web app (frontend/dist).
 // - GET /health returns 200 for platform readiness checks.
 // - Unknown non-asset paths fall back to index.html (client-side routing).
 // Listens on $PORT (default 3000), host 0.0.0.0.
@@ -26,8 +26,8 @@ for (let i = 0; i < args.length; i++) {
 function pickRoot() {
   const candidates = [
     argDir && resolve(process.cwd(), argDir),
-    resolve(fileURLToPath(new URL('../apps/web/dist', import.meta.url))),
-    resolve(process.cwd(), 'apps/web/dist'),
+    resolve(fileURLToPath(new URL('./dist', import.meta.url))),
+    resolve(process.cwd(), 'frontend/dist'),
     resolve(process.cwd(), 'dist'),
     process.cwd(),
   ].filter(Boolean);

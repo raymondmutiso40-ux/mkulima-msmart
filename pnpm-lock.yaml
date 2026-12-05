@@ -194,9 +194,9 @@ importers:
         specifier: ^8.0.0
         version: 8.72.2(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
 
-  apps/analysis: {}
+  backend/analysis: {}
 
-  apps/api:
+  backend/api:
     dependencies:
       '@droneverse/shared':
         specifier: workspace:*
@@ -233,7 +233,7 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(@types/node@22.20.5)(lightningcss@1.33.0)(supports-color@7.2.0)
 
-  apps/bridge:
+  backend/bridge:
     dependencies:
       '@droneverse/shared':
         specifier: workspace:*
@@ -255,11 +255,11 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(@types/node@22.20.5)(lightningcss@1.33.0)(supports-color@7.2.0)
 
-  apps/web:
+  frontend:
     dependencies:
       '@droneverse/shared':
         specifier: workspace:*
-        version: link:../../packages/shared
+        version: link:../packages/shared
       '@react-three/drei':
         specifier: ^10.7.9
         version: 10.7.9(@react-three/fiber@8.18.0(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(@types/react@18.3.31)(@types/three@0.187.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0)

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-const file = 'apps/web/public/models/sparrow.glb';
+const file = 'frontend/public/models/sparrow.glb';
 const input = fs.readFileSync(file);
 const jsonLength = input.readUInt32LE(12);
 const json = JSON.parse(input.subarray(20, 20 + jsonLength).toString('utf8').trim());

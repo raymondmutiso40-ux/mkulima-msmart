@@ -28,7 +28,7 @@ pnpm db:migrate
 Install the Python analysis-service dependencies:
 
 ```powershell
-py -3 -m venv apps/analysis/.venv
+py -3 -m venv backend/analysis/.venv
 .\apps\analysis\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -e ".\apps\analysis[dev]"
@@ -37,11 +37,11 @@ python -m pip install -e ".\apps\analysis[dev]"
 Configure the AI service:
 
 ```powershell
-Copy-Item apps/analysis/.env.example apps/analysis/.env
-notepad apps/analysis/.env
+Copy-Item backend/analysis/.env.example backend/analysis/.env
+notepad backend/analysis/.env
 ```
 
-Add your Gemini API key to `apps/analysis/.env`. Do not commit this file.
+Add your Gemini API key to `backend/analysis/.env`. Do not commit this file.
 
 ## Run locally
 

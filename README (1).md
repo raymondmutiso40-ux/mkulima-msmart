@@ -222,24 +222,24 @@ Mkulima MSmart is organized into connected components:
 
 ## Project Structure
 
-An example structure for the evolving project:
-
 ```text
 mkulima-msmart/
-├── apps/
-│   ├── web/                 # Next.js farmer dashboard
-│   └── analysis/             # FastAPI and AI analysis service
+├── frontend/                 # React + Vite farmer dashboard (and serve.mjs production server)
+├── backend/
+│   ├── api/                  # Fastify API
+│   ├── analysis/             # FastAPI crop-analysis service (Python)
+│   └── bridge/               # Drone bridge (DroneDriver: SimDriver, MavlinkDriver)
+├── packages/
+│   └── shared/               # Shared TypeScript types and zod schemas
+├── docker/
+│   ├── frontend.Dockerfile   # Production image for the web frontend
+│   └── docker-compose.yml    # Local Postgres/PostGIS + MinIO
 ├── docs/                     # Project documentation
-├── models/                   # Model configurations and assets
-├── drone/                    # Drone integration and telemetry (planned)
-├── notifications/            # Notification and language services (planned)
-├── tests/                    # Automated tests
+├── scripts/                  # Dev and tooling scripts
+├── serve.js                  # Host entry point (`node serve.js`) for the built frontend
 ├── .env.example
-├── .gitignore
-└── README.md
+└── package.json              # pnpm workspace root
 ```
-
-The actual folder structure may differ depending on the existing repository. This is a proposed organization, not a claim that all these folders already exist.
 
 ---
 
@@ -262,7 +262,7 @@ cd mkulima-msmart
 ### 2. Backend setup
 
 ```bash
-cd apps/analysis
+cd backend/analysis
 python -m venv .venv
 ```
 
@@ -295,7 +295,7 @@ uvicorn main:app --reload
 Open another terminal:
 
 ```bash
-cd apps/web
+cd frontend
 npm install
 npm run dev
 ```

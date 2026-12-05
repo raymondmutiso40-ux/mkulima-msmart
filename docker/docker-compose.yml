@@ -1,5 +1,7 @@
 # Phase 0: database and object storage only.
 # The api and analysis services are added to this file when they get Dockerfiles.
+# Run from the repo root so the root .env is used:
+#   docker compose -f docker/docker-compose.yml --env-file .env up -d
 services:
   postgres:
     image: postgis/postgis:16-3.4

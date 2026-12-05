@@ -9,7 +9,7 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/.venv/**',
       '**/coverage/**',
-      'apps/analysis/**',
+      'backend/analysis/**',
     ],
   },
   js.configs.recommended,
