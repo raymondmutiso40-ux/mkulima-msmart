@@ -1,0 +1,25 @@
+# Dependencies and build output are recreated inside the image
+**/node_modules
+**/dist
+**/.vite
+**/__pycache__
+**/.venv
+
+# Secrets: never send local env files into the build context
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Repo/editor noise
+.git
+.github
+.claude
+.vscode
+.idea
+*.log
+build-error.txt
+**/*.backup.tsx
+docs
