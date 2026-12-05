@@ -8,14 +8,15 @@
     "node": ">=20.12"
   },
   "scripts": {
-    "dev": "pnpm --filter @droneverse/shared build && node scripts/dev.mjs",
-    "build": "pnpm --filter @droneverse/shared build && pnpm --filter @droneverse/web build",
+    "dev": "node scripts/sync-shared.mjs && pnpm --filter @droneverse/shared build && node scripts/dev.mjs",
+    "build": "node scripts/sync-shared.mjs --check && pnpm --filter @droneverse/shared build && pnpm --filter @droneverse/web build",
     "start": "node frontend/serve.mjs",
     "test": "pnpm -r test",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r typecheck",
+    "sync:shared": "node scripts/sync-shared.mjs",
     "assets:optimize:sparrow": "node scripts/optimize-sparrow.mjs",
     "db:migrate": "pnpm --filter @droneverse/api db:migrate"
   },

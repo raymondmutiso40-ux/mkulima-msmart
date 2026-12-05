@@ -4,3 +4,4 @@ coverage
 .venv
 pnpm-lock.yaml
 README.md
+frontend/src/vendor

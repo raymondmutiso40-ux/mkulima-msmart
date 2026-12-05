@@ -1,14 +1,22 @@
 {
-  "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
     "noEmit": true,
-    "declaration": false,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": {
+      "@droneverse/shared": ["./src/vendor/shared/index.ts"]
+    }
   },
   "include": ["src", "vite.config.ts"]
 }
